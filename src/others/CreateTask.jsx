@@ -1,6 +1,5 @@
-import React, { useState } from "react";
-import AllTask from "./AllTask";
-// import { setItem } from "../utils/LocalStorage";
+import { useState } from "react";
+import {taskCountUpdate} from "../utils/LocalStorage"
 
 const CreateTask = ({ userData }) => {
   let formData = {
@@ -25,8 +24,8 @@ const CreateTask = ({ userData }) => {
       (e) => e.email.split("@").splice(0, 1) == form.name
     );
     findEmp[0].tasks.push(form);
-    console.log(findEmp)
     localStorage.setItem("employees", JSON.stringify(emp));
+    taskCountUpdate()
     setForm(formData); // blank form.
   };
 

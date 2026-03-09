@@ -5,7 +5,7 @@ import TaskLists from '../../others/TaskLists'
 import Cards from './Cards'
 
 const EmployeeDashboard = ({data,logout}) => {
-  // console.log(data)
+
   return ( data ?
     <div className='h-full w-full'>
         <Header logout={logout} data={data}/>

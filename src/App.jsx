@@ -31,6 +31,7 @@ const App = () => {
       alert("invalid credentials");
     }
   };
+
   useEffect(() => {
     let lsd = localStorage.getItem("admin")
     if (!lsd) {

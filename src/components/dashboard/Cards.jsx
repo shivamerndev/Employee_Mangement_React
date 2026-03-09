@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Card from "./Card";
+import { taskCountUpdate } from "../../utils/LocalStorage";
 
 const Cards = ({ data }) => {
 
@@ -7,7 +8,6 @@ const Cards = ({ data }) => {
 
   // Function to update task inside `tasks` array and localStorage
   const updateTasks = (updatedTask) => {
-
     const updatedTasks = tasks.map((task) =>
       task.taskTitle === updatedTask.taskTitle ? updatedTask : task
     );
@@ -15,6 +15,17 @@ const Cards = ({ data }) => {
     const loginuser = JSON.parse(localStorage.getItem('loggedInUser'));
     // console.log(loginuser && loginuser.data.tasks)
     localStorage.setItem("loggedInUser", JSON.stringify({ ...loginuser, data: { ...data, tasks: updatedTasks } }));
+    let loggeduser = JSON.parse(localStorage.getItem('loggedInUser'))
+    let emps = JSON.parse(localStorage.getItem("employees"))
+    console.log(emps, loggeduser.data)
+    let updatedEmps = emps.map(e => {
+      if (e.id == loggeduser.data.id) {
+        return { ...e, tasks: updatedTasks }
+      }
+      return e
+    })
+    taskCountUpdate()
+    localStorage.setItem("employees", JSON.stringify(updatedEmps))
   };
 
   useEffect(() => {

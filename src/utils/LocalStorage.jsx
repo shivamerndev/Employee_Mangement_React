@@ -119,3 +119,15 @@ export const getkaroitems = () => {
   const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
   return { employees, admin, loggedInUser };;
 };
+
+export const taskCountUpdate = () => {
+  let lsd = JSON.parse(localStorage.getItem("employees"))
+  let newArr = lsd.map(e => {
+    e.taskCount.active = e.tasks.filter(t => t.active).length
+    e.taskCount.completed = e.tasks.filter(t => t.completed).length
+    e.taskCount.failed = e.tasks.filter(t => t.failed).length
+    e.taskCount.newtask = e.tasks.filter(t => t.newtask).length
+    return e
+  })
+  localStorage.setItem("employees", JSON.stringify(newArr))
+}
