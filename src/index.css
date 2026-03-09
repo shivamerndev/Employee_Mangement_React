@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+#cards::-webkit-scrollbar{
+    display: none;
+}
+
+#admininputs input{
+    border-radius: .5vw;
+    outline: none;
+    margin-top: .5vw;
+    padding: .2vw .5vw;
+    background-color: rgb(255, 255, 255);
+}
+
+#admininputs input:focus{
+    border: 1px solid #551188;
+}
+
+#admininputs textarea{
+    resize: none;
+    margin-top: .5vw;
+    height: 7vw;
+    background-color: rgb(255, 255, 255);
+    border-radius: .5vw;
+    outline: none;
+    padding: .2vw .5vw;
+}
+#admininputs h1{
+    text-transform: capitalize;
+    margin-top: 2px;
+}
+#admininputs #btn{
+    background-color: rgb(0, 193, 0);
+    width: 40%;
+    align-self: center;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: .2vw .5vw;
+    cursor: pointer;
+    margin-top: 1vw;
+}
+
+#adminpanel h1{
+    width: 25%;
+    height: fit-content;
+    text-align: center;
+}
